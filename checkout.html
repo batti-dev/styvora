@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | EagerStyle Bridal</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-xl) 0;
+        }
+        @media (min-width: 992px) {
+            .checkout-layout {
+                grid-template-columns: 3fr 2fr;
+            }
+        }
+        
+        .form-section {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        .form-row {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        .form-row > * {
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--color-text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            font-family: var(--font-body);
+            background: transparent;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+        .form-input:focus {
+            border-color: var(--color-primary);
+        }
+        
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .checkout-item-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .checkout-item-img {
+            width: 50px;
+            height: 60px;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+            position: relative;
+        }
+        .checkout-item-qty {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            font-size: 0.7rem;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-box {
+            border: 1px solid var(--color-border);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            text-align: center;
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header is-sticky" style="border-bottom:1px solid #eee;">
+        <div class="container header-inner" style="justify-content: center;">
+            <a href="index.html" class="logo" style="font-size: 2.2rem;">
+                EAGERSTYLE <span class="logo-sub">SECURE CHECKOUT</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container checkout-layout fade-in-up">
+        
+        <div class="form-section">
+            <h2 class="mb-4" style="font-family: var(--font-heading); font-size: 2rem;">Shipping Address</h2>
+            
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" required placeholder="you@example.com">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-input" required placeholder="Street address">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Postal Code</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-input" required>
+                </div>
+                
+                <div class="payment-box">
+                    <p>Standard Cash on Delivery (COD) applied.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-4" style="width:100%; padding: 18px;" id="place-order-btn">
+                    Place Order
+                </button>
+            </form>
+        </div>
+
+        <div>
+            <div class="form-section" style="position: sticky; top: 100px;">
+                <h3 class="mb-4" style="border-bottom: 1px solid #eee; padding-bottom: 15px;">Order Summary</h3>
+                <div id="checkout-items" class="mb-4">
+                    <!-- Injected via JS -->
+                </div>
+                
+                <div style="border-top: 1px solid var(--color-border); padding-top: 15px;">
+                    <div class="checkout-item">
+                        <span>Subtotal</span>
+                        <span id="c-subtotal">Rs. 0</span>
+                    </div>
+                    <div class="checkout-item">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="checkout-item" style="font-weight: 600; font-size: 1.2rem; margin-top: 20px;">
+                        <span>Total</span>
+                        <span id="c-total">Rs. 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer mt-5 text-center">
+        <div class="container">
+            <p>&copy; 2026 Eagerstyle Bridal. Secure Checkout.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = window.Cart.getItems();
+            
+            if(items.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            const container = document.getElementById('checkout-items');
+            let html = '';
+            items.forEach(item => {
+                html += `
+                    <div class="checkout-item">
+                        <div class="checkout-item-name">
+                            <div style="position:relative;">
+                                <img src="${item.image}" class="checkout-item-img" alt="${item.name}">
+                                <div class="checkout-item-qty">${item.quantity}</div>
+                            </div>
+                            <div>
+                                <span style="display:block;">${item.name}</span>
+                                <span style="font-size:0.75rem; color:#777;">Size: ${item.size}</span>
+                            </div>
+                        </div>
+                        <span>Rs. ${(item.price * item.quantity).toLocaleString()}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+            const subtotal = window.Cart.getSubtotal();
+            document.getElementById('c-subtotal').innerText = `Rs. ${subtotal.toLocaleString()}`;
+            document.getElementById('c-total').innerText = `Rs. ${subtotal.toLocaleString()}`;
+
+            // Trigger animation
+            setTimeout(() => document.querySelector('.checkout-layout').classList.add('is-visible'), 50);
+
+            // Form Hook
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('place-order-btn');
+                
+                // Simulate processing
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner" style="width:20px; height:20px; border-width: 2px;"></span> &nbsp; Processing...';
+                
+                setTimeout(() => {
+                    window.location.href = 'success.html';
+                }, 2000); // 2 second mock delay
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | EagerStyle Bridal</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-xl) 0;
+        }
+        @media (min-width: 992px) {
+            .product-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .gallery-wrap {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: var(--spacing-sm);
+        }
+        @media (min-width: 768px) {
+            .gallery-wrap {
+                flex-direction: row;
+            }
+        }
+
+        .thumbnails {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            overflow-x: auto;
+        }
+        @media (min-width: 768px) {
+            .thumbnails {
+                flex-direction: column;
+                width: 100px;
+                overflow-x: hidden;
+            }
+        }
+        .thumb-img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+        }
+        .thumb-img.active {
+            border-color: var(--color-primary);
+        }
+
+        .main-image-container {
+            flex: 1;
+            aspect-ratio: 3/4;
+            background: var(--color-background);
+        }
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-wrap {
+            position: sticky;
+            top: 100px;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            border: 1px solid var(--color-border);
+            align-items: center;
+            height: 40px;
+            margin-right: 15px;
+        }
+        .qty-btn {
+            width: 40px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-family: var(--font-body);
+            background: transparent;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header is-sticky" style="border-bottom:1px solid #eee;">
+        <div class="container header-inner">
+            <div class="hamburger">
+                <button class="icon-btn" aria-label="Menu">☰</button>
+            </div>
+            
+            <a href="index.html" class="logo" style="display: flex; align-items: center;">
+                <img src="assets/logo-nobg.png" alt="Eagerstyle Bridal">
+            </a>
+
+            <nav class="mobile-nav">
+                <button class="close-btn">&times;</button>
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="dropdown">
+                    <a href="shop.html" class="nav-link active">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:relative; top:1px;"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=traditional">Traditional Gharara</a>
+                        <a href="shop.html?category=classic">Classic Outfit</a>
+                        <a href="shop.html?category=luxury">Luxury Dresses</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="shop.html" class="nav-link">Collections <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:relative; top:1px;"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?collection=new">New Arrivals</a>
+                        <a href="shop.html?collection=best">Best Sellers</a>
+                        <a href="shop.html?collection=sale">Sale</a>
+                    </div>
+                </div>
+                <a href="#" class="nav-link">About Us</a>
+            </nav>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="dropdown">
+                    <a href="shop.html" class="nav-link active">Products <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:relative; top:1px;"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=traditional">Traditional Gharara</a>
+                        <a href="shop.html?category=classic">Classic Outfit</a>
+                        <a href="shop.html?category=luxury">Luxury Dresses</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="shop.html" class="nav-link">Collections <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:relative; top:1px;"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?collection=new">New Arrivals</a>
+                        <a href="shop.html?collection=best">Best Sellers</a>
+                        <a href="shop.html?collection=sale">Sale</a>
+                    </div>
+                </div>
+                <a href="#" class="nav-link">About Us</a>
+            </nav>
+
+            <div class="header-icons">
+                <button class="icon-btn icon-btn-search" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                </button>
+                <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </a>
+                <a href="#" class="icon-btn" aria-label="Account" onclick="event.preventDefault(); App.showAuthModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <a href="cart.html" class="icon-btn" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-badge" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- FULL SCREEN SEARCH OVERLAY -->
+    <div class="search-overlay">
+        <!-- Exact same structure as index/shop -->
+        <div class="search-header">
+            <button class="close-search">&times;</button>
+        </div>
+        <div class="search-body">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+            <div class="search-results"></div>
+        </div>
+    </div>
+
+    <main class="container" style="padding-top:100px; min-height:80vh;" id="product-container">
+        <!-- Skeleton while loading -->
+        <div class="product-layout mb-5">
+            <div class="skeleton" style="aspect-ratio: 3/4; width: 100%;"></div>
+            <div>
+                <div class="skeleton skeleton-text" style="width: 60%; height:40px;"></div>
+                <div class="skeleton skeleton-text" style="width: 30%;"></div>
+                <div class="skeleton skeleton-text mt-4" style="height:100px; width: 90%;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer mt-5">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Eagerstyle Bridal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+    <!-- SCRIPTS -->
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- PAGE SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('product-container');
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if (!productId) {
+                container.innerHTML = '<div style="text-align:center; padding: 100px 0;"><h2>Product not found.</h2><a href="shop.html" class="btn btn-outline mt-3">Back to Shop</a></div>';
+                document.querySelector('.page-loader').classList.add('hidden');
+                return;
+            }
+
+            try {
+                // Fetch specific product by ID
+                const product = await getProductById(productId);
+
+                if (!product) throw new Error('Not found');
+
+                document.title = `${product.name} | EagerStyle`;
+
+                const sizeOptions = product.sizes.map((s, idx) => 
+                    `<button class="size-btn ${idx===0 ? 'selected' : ''}" data-size="${s}">${s}</button>`
+                ).join('');
+
+                const thumbsHtml = product.images.map((img, idx) => 
+                    `<img src="${img}" class="thumb-img ${idx===0 ? 'active' : ''}" onclick="changeImg('${img}', this)" alt="${product.name} thumbnail">`
+                ).join('');
+
+                container.innerHTML = `
+                    <div class="fade-in-up mb-3" style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; margin-top: 20px;">
+                        <span style="color:var(--color-text-light);">Home / ${product.category} /</span> ${product.name}
+                    </div>
+
+                    <div class="product-layout fade-in-up" style="transition-delay:0.2s;">
+                        <div class="gallery-wrap">
+                            <div class="thumbnails">
+                                ${thumbsHtml}
+                            </div>
+                            <div class="main-image-container">
+                                <img src="${product.images[0]}" id="main-product-img" class="main-image" alt="${product.name}">
+                                <div class="zoom-window" id="product-zoom"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="details-wrap">
+                                <h1 style="font-size: 2.5rem; margin-bottom: 10px;">${product.name}</h1>
+                                <p style="font-size: 1.25rem; color: var(--color-text-light); margin-bottom: 30px;">Rs. ${product.price.toLocaleString()}</p>
+                                
+                                <p style="color: var(--color-text-main); font-weight: 300; line-height: 1.8; margin-bottom: 30px;">
+                                    ${product.description}
+                                </p>
+
+                                <div class="mb-4">
+                                    <p class="mb-2" style="font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Size</p>
+                                    <div class="size-selector" id="p-sizes">
+                                        ${sizeOptions}
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; align-items: center; margin-bottom: 30px;">
+                                    <div class="qty-controls">
+                                        <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                                        <input type="text" class="qty-input" id="qty-val" value="1" readonly>
+                                        <button class="qty-btn" onclick="updateQty(1)">+</button>
+                                    </div>
+                                    <button class="btn btn-primary" id="p-add-cart" style="flex:1; padding: 15px;">ADD TO BAG</button>
+                                </div>
+
+                                <div>
+                                    <div style="border-top:1px solid #eee; padding:15px 0; font-size:0.85rem; display:flex; gap:10px;">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                        Free Shipping across Pakistan
+                                    </div>
+                                    <div style="border-top:1px solid #eee; padding:15px 0; font-size:0.85rem; display:flex; gap:10px;">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        100% Authentic Quality
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Handle size selection inline
+                const sizeBtns = container.querySelectorAll('.size-btn');
+                let selectedSize = product.sizes[0];
+                sizeBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        sizeBtns.forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selectedSize = btn.dataset.size;
+                    });
+                });
+
+                // Add to cart event
+                const addBtn = container.querySelector('#p-add-cart');
+                addBtn.addEventListener('click', () => {
+                    const qty = parseInt(document.getElementById('qty-val').value);
+                    if (window.Cart) {
+                        window.Cart.addItem(product, selectedSize, qty);
+                    }
+                });
+
+                // Initialize Zoom
+                App.initZoom('#main-product-img', '#product-zoom');
+
+                // Trigger observers explicitly since the DOM was mutated
+                setTimeout(() => {
+                    document.querySelectorAll('.fade-in-up').forEach(el => el.classList.add('is-visible'));
+                }, 50);
+
+            } catch(e) {
+                console.error(e);
+                container.innerHTML = '<div style="text-align:center; padding: 100px 0;"><h2>Product not found.</h2><a href="shop.html" class="btn btn-outline mt-3">Back to Shop</a></div>';
+            }
+        });
+
+        // Global functions for inline HTML event handlers
+        window.changeImg = function(src, element) {
+            document.getElementById('main-product-img').src = src;
+            document.querySelectorAll('.thumb-img').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        };
+
+        window.updateQty = function(change) {
+            const input = document.getElementById('qty-val');
+            let val = parseInt(input.value) + change;
+            if(val < 1) val = 1;
+            input.value = val;
+        };
+    </script>
+</body>
+</html>
